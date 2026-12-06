@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laundry Bill Entry</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<main>
+<h1>Laundry Bill Entry</h1>
+
+<div class="card">
+  <div class="row">
+    <label>Name<select id="nm"></select></label>
+    <label>Laundry<input id="vd"></label>
+    <label>Month<input id="mo" type="month"></label>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <label>Add another name<input id="nn" placeholder="e.g. Room 5"></label>
+    <label style="flex:0 0 auto;align-self:flex-end"><button id="newnm" class="sec">Add name</button></label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Add a bill</h2>
+  <div class="row">
+    <label>Date (day of month)<select id="day"></select></label>
+    <label>Bill no. (optional)<input id="bno" inputmode="numeric"></label>
+  </div>
+  <div class="items" id="items"></div>
+  <button id="add">Add bill to this day</button>
+  <div class="msg" id="msg">Type the quantities from the paper bill. Two bills on one day are added together.</div>
+</div>
+
+<div class="card">
+  <h2>Bills entered this month</h2>
+  <ul class="bills" id="bills"></ul>
+</div>
+
+<div class="card">
+  <h2 id="sh">Monthly sheet</h2>
+  <div class="scroll"><table id="grid"></table></div>
+  <p><button id="exp">Download Excel (.xlsx)</button></p>
+  <div class="msg" id="emsg">Rates are editable in the Rate column. Everything is saved in this browser.</div>
+</div>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
